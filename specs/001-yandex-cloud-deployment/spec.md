@@ -32,7 +32,8 @@ setups can be compared.
 Acceptance:
 - Given the same source data, when the pipeline has run, then the served datasets pass the
   same data contracts as in the local core.
-- [NEEDS CLARIFICATION: how this setup receives the shared core; parent question 1]
+- The raw tables follow the contract of the shared core, and the models come from its dbt package
+  (submodule `core/`, parent ADR-0009).
 
 ### S3 — Tear down and know the cost (P1)
 
@@ -50,12 +51,11 @@ As the owner, I want one command that removes the deployment, and the cost drive
 
 ## Out of scope
 
-- The stack-independent core itself (data model, contracts, metric definitions): the parent project.
+- The shared core itself (data model, contracts, metric definitions): the repository [olist-lakehouse-core](https://github.com/dataengy/olist-lakehouse-core).
 - Production concerns: high availability, backups, fine-grained access control.
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: How this setup receives the stack-independent core when cloned alone (parent question 1).]
 - [NEEDS CLARIFICATION: The role of Trino next to Spark and ClickHouse; which components are managed services; the monthly cost ceiling (parent question 13).]
 - [NEEDS CLARIFICATION: Which tool evaluates the semantic layer (parent question 9).]
 - [NEEDS CLARIFICATION: Where the Iceberg catalog runs and which storage holds the files.]
