@@ -98,7 +98,6 @@ C4Deployment
 
 ## Open points
 
-- How this setup receives the stack-independent core when cloned alone (parent question 1).
 - The role of Trino next to Spark and ClickHouse; which components are managed services; the monthly cost ceiling (parent question 13).
 - Which tool evaluates the semantic layer (parent question 9).
 - Where the Iceberg catalog runs and which storage holds the files.

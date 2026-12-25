@@ -47,7 +47,7 @@ with a Russian twin `<name>.ru.md`.
 |---|---|---|---|---|
 | [olist-lakehouse](https://github.com/dataengy/olist-lakehouse) | dataengy | parent of this submodule | `setups/yandex-cloud` in the parent | `../olist-lakehouse` |
 
-How this setup receives the stack-independent core of the project is open: question 1 in the
-parent's `docs/OPEN-QUESTIONS.md`.
+When this setup gets code, it attaches the shared core [olist-lakehouse-core](https://github.com/dataengy/olist-lakehouse-core)
+as its own submodule `core/`, so it never needs the parent. Why: ADR-0009 in the parent's `docs/adr/`.
 
 **EN** | [RU](README.ru.md)

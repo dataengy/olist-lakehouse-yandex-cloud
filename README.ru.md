@@ -47,7 +47,7 @@ Spec-Driven Development по правилам родительского про�
 |---|---|---|---|---|
 | [olist-lakehouse](https://github.com/dataengy/olist-lakehouse) | dataengy | родитель этого сабмодуля | `setups/yandex-cloud` в родителе | `../olist-lakehouse` |
 
-Как этот сетап получает независимое от стека ядро проекта — открытый вопрос: вопрос 1 в
-`docs/OPEN-QUESTIONS.md` родителя.
+Когда в сетапе появится код, он подключит общее ядро [olist-lakehouse-core](https://github.com/dataengy/olist-lakehouse-core)
+своим сабмодулем `core/`, поэтому родитель ему не нужен. Почему: ADR-0009 в `docs/adr/` родителя.
 
 [EN](README.md) | **RU**
