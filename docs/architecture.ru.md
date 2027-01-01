@@ -11,7 +11,7 @@
 
 ```mermaid
 flowchart LR
-    src[/"Olist dataset"/] --> k[["Managed Kafka"]]
+    src[/"Olist dataset"/] -->|"producer open"| k[["Managed Kafka"]]
     src --> sp["Spark"]
     k --> sp
     sp --> ice[("Iceberg tables")]
@@ -43,6 +43,7 @@ C4Container
         Container(mb, "BI", "Metabase", "Dashboards")
     }
     Rel(eng, af, "Operates")
+    Rel(k, src, "Gets order events from", "producer open")
     Rel(af, sp, "Triggers loads")
     Rel(sp, src, "Reads source files")
     Rel(sp, k, "Consumes events")
@@ -58,7 +59,7 @@ C4Container
 
 ## Развёртывание
 
-README называет управляемую Kafka. Какие из остальных компонентов работают как управляемые сервисы, а какие на виртуальных машинах или в контейнерах — открытый вопрос (вопрос 13 родителя), поэтому они показаны одним вычислительным узлом.
+README называет управляемую Kafka. Какие из остальных компонентов работают как управляемые сервисы, а какие на виртуальных машинах или в контейнерах — открытый вопрос (вопрос 13 родителя), поэтому они показаны одним вычислительным узлом. Платформа предлагает также управляемые Airflow, Trino и ClickHouse ([документация](https://yandex.cloud/en/docs/), прочитано 2027-01-01).
 
 ```mermaid
 C4Deployment
@@ -72,10 +73,11 @@ C4Deployment
             Container(sp, "Spark", "Spark", "Writes Iceberg tables")
             Container(tr, "Trino", "Trino", "Interactive SQL over the tables")
             ContainerDb(ch, "ClickHouse", "ClickHouse", "Serving store")
+            Container(sem, "Semantic layer", "tool open", "Metrics over the marts")
             Container(mb, "Metabase", "Metabase", "Dashboards")
         }
         Deployment_Node(st, "Object storage", "expected; to be confirmed") {
-            ContainerDb(ice, "Iceberg tables", "Iceberg", "Data and metadata files")
+            ContainerDb(ice, "Iceberg tables", "Iceberg", "Data and metadata files; where the catalog runs is open")
         }
     }
     Rel(af, sp, "Submits jobs")
@@ -83,7 +85,10 @@ C4Deployment
     Rel(sp, ice, "Writes")
     Rel(tr, ice, "Reads")
     Rel(af, ch, "Builds marts")
+    Rel(ch, ice, "Marts are built from")
+    Rel(sem, ch, "Queries")
     Rel(mb, ch, "Queries")
+    Rel(mb, tr, "Queries")
 ```
 
 ## Отличия от локального ядра
@@ -99,7 +104,10 @@ C4Deployment
 ## Открытые пункты
 
 - Роль Trino рядом со Spark и ClickHouse; какие компоненты — управляемые сервисы; месячный потолок расходов (вопрос 13 родителя).
-- Каким инструментом оценивается семантический слой (вопрос 9 родителя).
+- Каким инструментом оценивается семантический слой (вопрос 9 родителя). У `dbt-metricflow` 0.16.0 есть дополнения и для ClickHouse, и для Trino.
 - Где работает каталог Iceberg и в каком хранилище лежат файлы.
+- На каком движке dbt работает с таблицами Iceberg и как витрины попадают в ClickHouse (вопрос 13 родителя).
+- Как исходные файлы попадают в облако и что создаёт события заказов (вопрос 5 родителя).
+- Регион и то, что удерживает потолок расходов: [бюджет](https://yandex.cloud/en/docs/billing/concepts/budget) платформы присылает уведомления и ничего не останавливает.
 
 [EN](architecture.md) | **RU**
