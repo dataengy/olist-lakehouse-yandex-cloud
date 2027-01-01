@@ -59,6 +59,10 @@ As the owner, I want one command that removes the deployment, and the cost drive
 - [NEEDS CLARIFICATION: The role of Trino next to Spark and ClickHouse; which components are managed services; the monthly cost ceiling (parent question 13).]
 - [NEEDS CLARIFICATION: Which tool evaluates the semantic layer (parent question 9).]
 - [NEEDS CLARIFICATION: Where the Iceberg catalog runs and which storage holds the files.]
+- [NEEDS CLARIFICATION: Which engine runs dbt over the Iceberg tables, and how the marts reach ClickHouse (parent question 13).]
+- [NEEDS CLARIFICATION: How the source files get into the cloud and what produces the order events (parent question 5).]
+- [NEEDS CLARIFICATION: The region, and what enforces the cost ceiling: a budget of the platform only sends notifications.]
+- [NEEDS CLARIFICATION: Contracts of the served marts. FR-004 needs them; the core covers only the raw tables (parent question 17).]
 
 ## Done when
 

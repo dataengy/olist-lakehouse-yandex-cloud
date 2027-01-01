@@ -11,7 +11,7 @@ The system context and the other setups: `docs/architecture/c4/README.md` in the
 
 ```mermaid
 flowchart LR
-    src[/"Olist dataset"/] --> k[["Managed Kafka"]]
+    src[/"Olist dataset"/] -->|"producer open"| k[["Managed Kafka"]]
     src --> sp["Spark"]
     k --> sp
     sp --> ice[("Iceberg tables")]
@@ -43,6 +43,7 @@ C4Container
         Container(mb, "BI", "Metabase", "Dashboards")
     }
     Rel(eng, af, "Operates")
+    Rel(k, src, "Gets order events from", "producer open")
     Rel(af, sp, "Triggers loads")
     Rel(sp, src, "Reads source files")
     Rel(sp, k, "Consumes events")
@@ -58,7 +59,7 @@ C4Container
 
 ## Deployment
 
-The README names managed Kafka. Which of the other components run as managed services and which on virtual machines or containers is open (parent question 13), so they are drawn in one compute node.
+The README names managed Kafka. Which of the other components run as managed services and which on virtual machines or containers is open (parent question 13), so they are drawn in one compute node. The platform offers managed Airflow, Trino and ClickHouse as well ([documentation](https://yandex.cloud/en/docs/), read on 2027-01-01).
 
 ```mermaid
 C4Deployment
@@ -72,10 +73,11 @@ C4Deployment
             Container(sp, "Spark", "Spark", "Writes Iceberg tables")
             Container(tr, "Trino", "Trino", "Interactive SQL over the tables")
             ContainerDb(ch, "ClickHouse", "ClickHouse", "Serving store")
+            Container(sem, "Semantic layer", "tool open", "Metrics over the marts")
             Container(mb, "Metabase", "Metabase", "Dashboards")
         }
         Deployment_Node(st, "Object storage", "expected; to be confirmed") {
-            ContainerDb(ice, "Iceberg tables", "Iceberg", "Data and metadata files")
+            ContainerDb(ice, "Iceberg tables", "Iceberg", "Data and metadata files; where the catalog runs is open")
         }
     }
     Rel(af, sp, "Submits jobs")
@@ -83,7 +85,10 @@ C4Deployment
     Rel(sp, ice, "Writes")
     Rel(tr, ice, "Reads")
     Rel(af, ch, "Builds marts")
+    Rel(ch, ice, "Marts are built from")
+    Rel(sem, ch, "Queries")
     Rel(mb, ch, "Queries")
+    Rel(mb, tr, "Queries")
 ```
 
 ## Differences from the local core
@@ -99,7 +104,10 @@ C4Deployment
 ## Open points
 
 - The role of Trino next to Spark and ClickHouse; which components are managed services; the monthly cost ceiling (parent question 13).
-- Which tool evaluates the semantic layer (parent question 9).
+- Which tool evaluates the semantic layer (parent question 9). `dbt-metricflow` 0.16.0 has extras for both ClickHouse and Trino.
 - Where the Iceberg catalog runs and which storage holds the files.
+- Which engine runs dbt over the Iceberg tables, and how the marts reach ClickHouse (parent question 13).
+- How the source files get into the cloud and what produces the order events (parent question 5).
+- The region, and what enforces the cost ceiling: a [budget](https://yandex.cloud/en/docs/billing/concepts/budget) of the platform sends notifications and stops nothing.
 
 **EN** | [RU](architecture.ru.md)

@@ -16,6 +16,7 @@ Target picture: [architecture](../architecture.md). Requirements: [spec 001](../
 
 - A Yandex Cloud account with billing enabled and a folder for the setup.
 - The `yc` command-line tool.
+- The nine CSV files of the Olist dataset in a folder outside the repository.
 - An infrastructure-as-code tool; chosen in the plan.
 - `make` and `just`.
 
@@ -40,8 +41,8 @@ One command removes everything the deployment created. After it, none of the cos
 ## Cost drivers
 
 - The managed Kafka cluster.
-- Compute for Airflow, Spark, Trino, ClickHouse and Metabase.
-- Object storage for the tables.
+- Compute for Airflow, Spark, Trino, ClickHouse, Metabase, the semantic layer and the Iceberg catalog.
+- Object storage for the tables (expected).
 - Public addresses and outgoing traffic.
 
 ## Troubleshooting
